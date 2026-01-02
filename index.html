@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ARDOT Pre-Bid Q&A Decision History</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="appShell">
+
+    <!-- Sidebar removed for full-width layout -->
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Top header -->
+      <header class="topbar">
+        <div class="titleBlock">
+          <img src="./assets/ardot-logo.svg" class="logo" alt="ARDOT logo" />
+          <div>
+            <h1>Pre-Bid Q&amp;A Decision History Viewer</h1>
+            <p>
+              Track contractor questions, internal review actions, and final resolution
+              across past lettings in a single, authoritative view.
+            </p>
+          </div>
+        </div>
+
+        <!-- KPI cards -->
+        <div class="kpis">
+          <div class="kpi">
+            <div class="k">Total</div>
+            <div class="v" id="kpiTotal">0</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Resolved</div>
+            <div class="v" id="kpiResolved">0</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Plan Change</div>
+            <div class="v" id="kpiPlan">0</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Addendum</div>
+            <div class="v" id="kpiAddendum">0</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Controls -->
+      <section class="controls">
+        <div class="controlsLeft">
+          <div class="searchWrap">
+            <span class="searchIcon">🔎</span>
+            <input
+              id="search"
+              type="text"
+              placeholder="Search job number, contractor, category, topic, or keywords..."
+            />
+          </div>
+
+          <select id="filterCategory" title="Contractor question category">
+            <option value="">All categories</option>
+          </select>
+
+          <select id="filterStatus" title="Case status">
+            <option value="">All statuses</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Open">Open</option>
+            <option value="TBD">TBD</option>
+          </select>
+        </div>
+
+        <div class="controlsRight">
+          <select id="filterYear" title="Letting year">
+            <option value="">All years</option>
+          </select>
+
+          <select id="filterMonth" title="Letting month">
+            <option value="">All months</option>
+            <option value="1">Jan</option>
+            <option value="2">Feb</option>
+            <option value="3">Mar</option>
+            <option value="4">Apr</option>
+            <option value="5">May</option>
+            <option value="6">Jun</option>
+            <option value="7">Jul</option>
+            <option value="8">Aug</option>
+            <option value="9">Sep</option>
+            <option value="10">Oct</option>
+            <option value="11">Nov</option>
+            <option value="12">Dec</option>
+          </select>
+
+          <button id="clearDates" type="button">Clear Date</button>
+        </div>
+      </section>
+
+      <!-- Notice / load status -->
+      <div class="notice" id="notice" style="display:none"></div>
+
+      <!-- Main grid -->
+      <section class="grid">
+
+        <!-- Left: case list -->
+        <section class="card listCard">
+          <div class="cardHead">
+            <div class="cardTitle">Projects and Cases</div>
+            <div class="cardMeta">
+              <span class="chip" id="countChip">0 cases</span>
+              <span class="chip subtle" id="projectChip">0 projects</span>
+            </div>
+          </div>
+
+          <div class="cardBody">
+            <div id="caseList" class="caseList"></div>
+          </div>
+        </section>
+
+        <!-- Middle: decision summary -->
+        <section class="card">
+          <div class="cardHead">
+            <div class="cardTitle">Decision Summary</div>
+            <div class="cardMeta" id="activeChipWrap"></div>
+          </div>
+
+          <div class="cardBody" id="summaryPane">
+            <div class="emptyState">
+              Select a case to view the complete decision history.
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: timeline -->
+        <section class="card">
+          <div class="cardHead">
+            <div class="cardTitle">Timeline</div>
+            <div class="cardMeta subtle">Chronological decision trail</div>
+          </div>
+
+          <div class="cardBody">
+            <div class="timeline" id="timelinePane"></div>
+          </div>
+        </section>
+
+      </section>
+
+      <footer class="footer">
+        Internal ARDOT tool · Designed to preserve institutional knowledge
+        and support consistent pre-bid responses.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
